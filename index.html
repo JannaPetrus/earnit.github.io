@@ -659,7 +659,7 @@ nav.links a[aria-current="true"]{color:var(--text)}
     <nav class="links" aria-label="Розділи">
       <span class="nav-ind" aria-hidden="true"></span><a href="#how">Як працює</a><a href="#inside">Що всередині</a><a href="#fit">Кому підійде</a><a href="#reviews">Відгуки</a><a href="#faq">Питання</a>
     </nav>
-    <a class="b1 small" href="#price" data-tier="max">Купити</a>
+    <a class="b1 small" href="#price" data-tier="full">Купити</a>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Меню" aria-expanded="false" aria-controls="mnav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   </div>
   <nav class="mnav" id="mnav" aria-label="Розділи"><a href="#how">Як працює</a><a href="#inside">Що всередині</a><a href="#fit">Кому підійде</a><a href="#reviews">Відгуки</a><a href="#faq">Питання</a></nav>
@@ -677,7 +677,7 @@ nav.links a[aria-current="true"]{color:var(--text)}
         <span><b>Гайди для батьків</b> (є версії для телефону) і аркуші для друку: система мотивації та фінансова грамотність</span>
       </div>
       <div class="cta-row">
-        <a class="b1" href="#price" data-tier="max">Купити EarnIt · 599 грн</a>
+        <a class="b1" href="#price" data-tier="full">Купити EarnIt · 499 грн</a>
         <p class="refund">Якщо система не підійде — повернемо кошти протягом 14 днів</p>
       </div>
       <div class="chips">
@@ -982,7 +982,7 @@ nav.links a[aria-current="true"]{color:var(--text)}
       <h2>Запустіть систему вже сьогодні ввечері</h2>
       <p>Один вечір на налаштування, тиждень на звикання — і без щоденних нагадувань та криків.</p>
     </div>
-    <a class="b1" href="#price" data-tier="max">Купити EarnIt · 599 грн</a>
+    <a class="b1" href="#price" data-tier="full">Купити EarnIt · 499 грн</a>
   </div>
 </section>
 </main>
@@ -1293,7 +1293,7 @@ button.car-page:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,43
     bonuses: { name: 'Бонуси', price: 150 },
     finance: { name: 'Фінансова грамотність', price: 200 },
   };
-  var currentTier = 'max';
+  var currentTier = 'full';
 
   document.addEventListener('DOMContentLoaded', function () {
     var back = document.getElementById('buyModal'), card = document.getElementById('buyCard');
@@ -1327,7 +1327,7 @@ button.car-page:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,43
     function openM(e) {
       e.preventDefault(); lastFocus = document.activeElement;
       var t = e.currentTarget && e.currentTarget.getAttribute('data-tier');
-      setTier(TIERS[t] ? t : 'max');
+      setTier(TIERS[t] ? t : 'full');
       var tier = TIERS[currentTier];
       back.classList.add('on');
       document.body.style.overflow = 'hidden';
@@ -1525,7 +1525,7 @@ button.car-page:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,43
   });
 </script>
 <div class="sticky-buy" id="stickyBuy">
-  <a class="b1 wide" href="#price" data-tier="max">Купити EarnIt · 599&nbsp;₴</a>
+  <a class="b1 wide" href="#price" data-tier="full">Купити EarnIt · 499&nbsp;₴</a>
 </div>
 <script>
 (function () {

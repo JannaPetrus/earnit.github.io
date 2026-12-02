@@ -956,7 +956,7 @@ button.car-page:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,43
     bonuses: { name: 'Бонуси', price: 150 },
     finance: { name: 'Фінансова грамотність', price: 200 },
   };
-  var currentTier = 'max';
+  var currentTier = 'full';
 
   document.addEventListener('DOMContentLoaded', function () {
     var back = document.getElementById('buyModal'), card = document.getElementById('buyCard');
@@ -990,7 +990,7 @@ button.car-page:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,43
     function openM(e) {
       e.preventDefault(); lastFocus = document.activeElement;
       var t = e.currentTarget && e.currentTarget.getAttribute('data-tier');
-      setTier(TIERS[t] ? t : 'max');
+      setTier(TIERS[t] ? t : 'full');
       var tier = TIERS[currentTier];
       back.classList.add('on');
       document.body.style.overflow = 'hidden';
