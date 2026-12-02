@@ -966,10 +966,15 @@ button.car-page:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,43
     // повертаючись до блоку цін. Максимальний можна зменшити до Повного.
     // Для докупок (/dodatky) перемикача немає.
     var alt = document.getElementById('buyAlt');
+    // Кожен пакет — список варіантів, по рядку на кожен.
+    // 02.12.2026: у Повного два — дешевший Базовий і дорожчий Максимальний.
     var ALT = {
-      max: ['Без фінансової грамотності — ', 'full', 'Повний за ' + TIERS.full.price + ' ₴'],
-      full: ['Без бонусів — ', 'base', 'Базовий за ' + TIERS.base.price + ' ₴'],
-      base: ['З 4 бонусами — ', 'full', 'Повний за ' + TIERS.full.price + ' ₴'],
+      max: [['Без фінансової грамотності — ', 'full', 'Повний за ' + TIERS.full.price + ' ₴']],
+      full: [
+        ['Без бонусів — ', 'base', 'Базовий за ' + TIERS.base.price + ' ₴'],
+        ['З фінансовою грамотністю — ', 'max', 'Максимальний за ' + TIERS.max.price + ' ₴'],
+      ],
+      base: [['З 4 бонусами — ', 'full', 'Повний за ' + TIERS.full.price + ' ₴']],
     };
     function setTier(t) {
       currentTier = t;
@@ -977,15 +982,18 @@ button.car-page:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(29,43
       document.getElementById('buySumName').textContent = 'EarnIt · ' + tier.name;
       document.getElementById('buySumPrice').textContent = tier.price + ' ₴';
       if (!alt) return;
-      var a = ALT[t];
-      alt.hidden = !a || !SALES_OPEN;
+      var opts = ALT[t];
+      alt.hidden = !opts || !SALES_OPEN;
       alt.textContent = '';
-      if (!a) return;
-      alt.appendChild(document.createTextNode(a[0]));
-      var b = document.createElement('button');
-      b.type = 'button'; b.textContent = a[2];
-      b.addEventListener('click', function () { setTier(a[1]); });
-      alt.appendChild(b);
+      if (!opts) return;
+      opts.forEach(function (a, i) {
+        if (i) alt.appendChild(document.createElement('br'));
+        alt.appendChild(document.createTextNode(a[0]));
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = a[2];
+        b.addEventListener('click', function () { setTier(a[1]); });
+        alt.appendChild(b);
+      });
     }
     function openM(e) {
       e.preventDefault(); lastFocus = document.activeElement;
