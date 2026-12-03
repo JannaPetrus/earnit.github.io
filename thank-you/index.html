@@ -206,16 +206,21 @@
     transition: transform .18s ease;
   }
   .btn:hover { transform: translateY(-2px); }
+  [hidden] { display: none !important; }
+  .fail-tips { text-align: left; margin: 0 auto 22px; padding-left: 20px; max-width: 420px; color: var(--muted); line-height: 1.55; }
+  .fail-tips li { margin: 4px 0; }
+  .fail-head { text-align: left; max-width: 420px; margin: 6px auto 6px; color: var(--text); }
   @media (max-width: 520px) { .card { padding: 34px 22px 28px; } }
 </style>
 </head>
 <body>
   <main class="card">
     <a href="/" aria-label="EarnIt, на головну"><img class="logo" src="../assets/email-logo-v2.png" alt="EarnIt" width="120" height="44"></a>
-    <div class="coin" aria-hidden="true">
+    <div class="coin" id="paidCoin" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
     </div>
 
+    <div id="paidBlock">
     <h1>Дякуємо! Оплата пройшла</h1>
 
     <p class="lead">
@@ -243,10 +248,45 @@
       </p>
       <a class="tg-btn" href="https://t.me/+G1-g5-nixc1hNmIy" target="_blank" rel="noopener">Приєднатися</a>
     </div>
+    </div>
 
-    <a class="btn" href="/">На головну</a>
+    <!-- ?pay=fail (03.12.2026): раніше людина з відмовою банку бачила
+         «Оплата пройшла» і чекала листа. Найчастіше відмова — іноземна
+         картка (польський банк ріже гривневий платіж, код 1101). -->
+    <div id="failBlock" hidden>
+      <h1>Оплата не пройшла</h1>
+      <p class="lead">
+        Гроші не списались. Найчастіше платіж відхиляє банк, який випустив картку, — особливо якщо картка іноземна:
+        банк блокує оплату в гривнях українському продавцю.
+      </p>
+      <p class="fail-head"><strong>Що зазвичай допомагає:</strong></p>
+      <ul class="fail-tips">
+        <li>оплатити іншою карткою — українською, Monobank або Revolut;</li>
+        <li>оплатити через Apple Pay чи Google Pay;</li>
+        <li>у застосунку банку дозволити інтернет-платежі за кордон і підтвердити оплату.</li>
+      </ul>
+      <a class="btn" href="/#price">Спробувати ще раз</a>
+      <p class="note">
+        Не виходить — напишіть на <a href="mailto:earnitsystem@gmail.com">earnitsystem@gmail.com</a>, допоможемо.
+      </p>
+    </div>
+
+    <a class="btn" id="homeBtn" href="/">На головну</a>
 
   </main>
+<script>
+  // Відмова банку: замість «Оплата пройшла» — що робити далі.
+  (function () {
+    var fail = false;
+    try { fail = new URLSearchParams(location.search).get('pay') === 'fail'; } catch (e) {}
+    if (!fail) return;
+    document.title = 'Оплата не пройшла — EarnIt';
+    document.getElementById('paidBlock').hidden = true;
+    document.getElementById('paidCoin').hidden = true;
+    document.getElementById('homeBtn').hidden = true;
+    document.getElementById('failBlock').hidden = false;
+  })();
+</script>
 <script>
   // Текст під пакет: замовлення кладе в localStorage лендинг (див. вище).
   // Немає замовлення — лишається загальний текст.
